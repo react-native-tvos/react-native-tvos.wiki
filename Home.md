@@ -41,5 +41,5 @@ Starting June 2019, React Native support for Apple TV and Android TV is maintain
 - [React TV](https://github.com/raphamorim/react-tv) (for WebOS and low-memory TV platforms)
 - [ReNative](https://renative.org/) (for many TV platforms, including Apple TV and Android TV)
 
-
+### [FAQs](FAQs)
 
