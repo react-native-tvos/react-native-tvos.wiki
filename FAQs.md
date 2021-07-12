@@ -6,6 +6,7 @@
 - [How do you programmatically select and focus a touchable?](#touchable-focus)
 - [What are the different dimensions and scales of different TV devices?](#dimensions)
 - [Will this repo support other TV devices (Roku, FireTV, etc.)?](#other-devices)
+- [How do I convert an existing React Native project to work with the TV repo?](#conversion)
 
 ### <a name="fork">Why is tvOS a fork and not a module?</a>
 
