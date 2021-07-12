@@ -5,6 +5,7 @@
 - [What is the fork and release process?](#release-process)
 - [How do you programmatically select and focus a touchable?](#touchable-focus)
 - [What are the different dimensions and scales of different TV devices?](#dimensions)
+- [Will this repo support other TV devices (Roku, FireTV, etc.)?](#other-devices)
 
 ### <a name="fork">Why is tvOS a fork and not a module?</a>
 
@@ -71,10 +72,19 @@ Apple TV reports dimensions of 1920 x 1080, with scale factor dependent on which
 - [Issue #111](https://github.com/react-native-tvos/react-native-tvos/issues/111)
 
 
-### Will this repo support other TV devices (Roku, FireTV, etc.)
+### <a name="other-devices">Will this repo support other TV devices (Roku, FireTV, etc.)</a>
 
-#122
+See [Issue #122](https://github.com/react-native-tvos/react-native-tvos/issues/122) for a discussion on this, including info from the author of [the Renative project](https://renative.org/)
 
-### How do I convert an existing React Native project to work with the TV repo?
+### <a name="conversion">How do I convert an existing React Native project to work with the TV repo?</a>
 
-#181
+This is certainly possible.  Besides changes in `package.json` to pick up the TV version of React Native, the Podfile and Xcode projects for a react-native-tvos project are very different from those in RN core -- the Xcode project has additional targets for tvOS, and the Podfile has a separate section for the tvOS targets.
+
+There are a couple of approaches you can take:
+
+1. Take a look at the template files in this repo (e.g. package.json and Podfile) and copy over the relevant sections to your existing project. You would also have to manually add tvOS targets to your existing Xcode project.
+1. Create a new tvOS supported project (see instructions for that in the README file in this repo). Then copy your code from the old project to the new one.
+
+If you already have a very complex Xcode project, (1) might be best, but if this is a project you recently created using the react native CLI, and most of your code is Javascript, I'd recommend (2).
+
+See [Issue #181](https://github.com/react-native-tvos/react-native-tvos/issues/181)
