@@ -2,6 +2,9 @@
 
 - [Why is tvOS a fork and not a module?](#fork)
 - [How many developers are using this?](#developers)
+- [What is the fork and release process?](#release-process)
+- [How do you programmatically select and focus a touchable?](#touchable-focus)
+- [What are the different dimensions and scales of different TV devices?](#dimensions)
 
 ### <a name="fork">Why is tvOS a fork and not a module?</a>
 
@@ -23,19 +26,50 @@ So the best option I can see at the moment is running a fork, where I release ve
 
 ### <a name="developers">How many developers are using this?</a>
 
-#15
+Issue [#15](https://github.com/react-native-tvos/react-native-tvos/issues/15) is a discussion where people may write about their React Native TV projects.
 
-### What is the fork and release process?
+### <a name="release-process">What is the fork and release process?</a>
 
-#32
+When upstream RN does a major release, I do the following:
 
-### How do you programmatically select and focus a touchable?
+- Fetch the upstream repo with all its tags
+- Take the latest upstream release tag (e.g. v0.61.2), and create a base branch with those exact commits (e.g. branch-v0.61.2).  Then I make a new branch (e.g. tvos-v0.61.2) to start applying the tvOS-specific changes.
+- Start cherry-picking all the tvOS changes from the previous release, in the same order.  Depending on what the core team has done, this can involve a lot of conflict resolution and adjustments and testing.
+- Run the automated tests (`scripts/test-tvos.sh`).
+- Cut a release tag and publish.
 
-#87
+The above process guarantees that each major release of this repo starts with the exact commits in the corresponding release of react-native core.
 
-### What are the dimensions and scales reported by different TV devices?
+For minor releases:
 
-#111
+- Fetch the upstream repo with tags.
+- Look at all the upstream commits between the latest react-native-tvos release and the current core release.
+- Cherry-pick all those changes, in order, to the existing release branch (e.g. tvos-v0.61.2), which may have additional commits to fix bugs, etc.
+- Run the automated tests.
+- Cut a release tag and publish.
+
+So minor releases are based on a previous minor release.
+
+You can see this whole process by having a look at the release notes.
+
+See also
+
+- [Fork and release process (Issue #32)](https://github.com/react-native-tvos/react-native-tvos/issues/32)
+- [Upgrade to 0.64.2 (Issue #188)](https://github.com/react-native-tvos/react-native-tvos/issues/188)
+
+### <a name="touchable-focus">How do you programmatically select and focus a touchable?</a>
+
+Use the `hasTVPreferredFocus` property.
+
+See [Issue #87](https://github.com/react-native-tvos/react-native-tvos/issues/87) for an extended discussion.
+
+### <a name="dimensions">What are the dimensions and scales reported by different TV devices?</a>
+
+Apple TV reports dimensions of 1920 x 1080, with scale factor dependent on which Apple TV device is being used.  Android TV reports 960 x 512 with a scale factor of 2. See also these discussions on how to handle different screen dimensions in React Native:
+
+- [Stack Overflow discussion](https://stackoverflow.com/questions/60745363/how-do-i-handle-scaling-issues-in-a-react-native-app-between-tvos-and-android-tv)
+- [Issue #111](https://github.com/react-native-tvos/react-native-tvos/issues/111)
+
 
 ### Will this repo support other TV devices (Roku, FireTV, etc.)
 
