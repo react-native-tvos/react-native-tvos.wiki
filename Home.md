@@ -6,7 +6,7 @@ Starting June 2019, React Native support for Apple TV and Android TV is maintain
 
 ### Latest version
 
-`react-native-tvos@0.63.1-1` (based on the core 0.63.1 release)
+`react-native-tvos@0.64.2-0` (based on the core 0.64.2 release)
 
 ### Documentation and Presentations
 
@@ -22,6 +22,9 @@ Starting June 2019, React Native support for Apple TV and Android TV is maintain
   - The master branch of the above repo has been recently updated to work with the new `react-native-tvos` NPM package
 - [Demo of react-navigation package on Apple TV](https://github.com/dlowder-salesforce/ReactNavigationTVDemo)
   - [Video of the react-navigation app](./ReactNavigationTVDemo.mp4)
+- [Sample project that includes Expo Unimodules](https://github.com/react-native-tvos/react-native-unimodules-example)
+- [New project template with Typescript support](https://github.com/react-native-tvos/react-native-template-typescript-tv)
+- [TV-enabled version of Infinite Red's Ignite boilerplate app](https://github.com/dlowder-salesforce/ignite-bowser-tv)
 
 ### React Native apps shipping on the Apple TV App Store
 
