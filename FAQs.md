@@ -1,9 +1,9 @@
 # FAQs
 
-- [[Why is tvOS a fork and not a module?|fork]]
-- [[How many developers are using this?|developers]]
+- [[Why is tvOS a fork and not a module?|#fork]]
+- [[How many developers are using this?|#developers]]
 
-### <a href="fork">Why is tvOS a fork and not a module?</a>
+### <a name="fork">Why is tvOS a fork and not a module?</a>
 
 The key difference between tvOS support in React Native, versus other out of tree platforms like Windows and web, is that tvOS shares almost all its native code with iOS. The tvOS-specific native code can be generally divided into these types:
 
