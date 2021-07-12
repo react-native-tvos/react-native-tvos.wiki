@@ -1,7 +1,7 @@
 # FAQs
 
-- [[Why is tvOS a fork and not a module?|#fork]]
-- [[How many developers are using this?|#developers]]
+- [Why is tvOS a fork and not a module?](#fork)
+- [How many developers are using this?](#developers)
 
 ### <a name="fork">Why is tvOS a fork and not a module?</a>
 
