@@ -24,10 +24,10 @@ Starting June 2019, React Native support for Apple TV and Android TV is maintain
 
 - [Project containing presentation and demos (Apple TV only)](https://github.com/douglowder/RNAppleTVTalk)
 - [Demo of react-navigation package on Apple TV](https://github.com/react-native-tvos/ReactNavigationTVDemo)
-  - [Video of the react-navigation app](./ReactNavigationTVDemo.mp4)
+  - [Video of the react-navigation app](https://douglowder.github.io/react-native-apple-tv/ReactNavigationTVDemo.mp4)
 - [Demo of react-native-reanimated package on Apple TV and Android TV](https://github.com/react-native-tvos/TVReanimated)
-  - [Video of the react-native-reanimated app on Apple TV](./ReanimatedApple.mp4)
-  - [Video of the react-native-reanimated app on Android TV](./ReanimatedAndroid.mp4)
+  - [Video of the react-native-reanimated app on Apple TV](https://douglowder.github.io/react-native-apple-tv/ReanimatedApple.mp4)
+  - [Video of the react-native-reanimated app on Android TV](https://douglowder.github.io/react-native-apple-tv/ReanimatedAndroid.mp4)
 - [Sample project that includes Expo Unimodules](https://github.com/react-native-tvos/react-native-unimodules-example)
 - [New project template with Typescript support](https://github.com/react-native-tvos/react-native-template-typescript-tv)
 - [TV-enabled version of Infinite Red's Ignite boilerplate app](https://github.com/dlowder-salesforce/ignite-bowser-tv)
