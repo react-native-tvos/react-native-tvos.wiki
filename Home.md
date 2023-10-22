@@ -13,7 +13,8 @@ Starting June 2019, React Native support for Apple TV and Android TV is maintain
 
 ### Documentation and Presentations
 
-- [Updated React Native tvOS documentation from community repo](https://github.com/react-native-tvos/react-native-tvos/blob/tvos-v0.72.4/README.md)
+- [React Native TV README doc](https://github.com/react-native-tvos/react-native-tvos/blob/tvos-v0.72.4/README.md)
+- [Introductory article on React Native for TV](https://douglowdercode.medium.com/react-native-on-the-big-screen-part-1-introduction-c2734db18289)
 - [Video of talk given at SF ReactJS meetup in February 2018](https://www.youtube.com/watch?v=zrYiQr6CBg8)
 - [Podcast on React Native for Apple TV](https://itunes.apple.com/us/podcast/75-building-apple-tv-apps-feat-douglas-lowder/id1058647602?i=1000391604510&mt=2)
 - [Video of talk given at Chain React 2017](https://www.youtube.com/watch?v=jDRXGqb9hno)
