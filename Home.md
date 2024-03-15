@@ -26,9 +26,9 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 
 ### Samples and Demos
 
-- [Project containing presentation and demos (Apple TV only)](https://github.com/douglowder/RNAppleTVTalk)
 - [Demo of many of the TV-specific APIs for Apple TV and Android TV](https://github.com/react-native-tvos/TVInputDemo)
 - [The Ignite boilerplate ported to TV](https://github.com/react-native-tvos/IgniteTV)
+- [Project originally written in 2017, containing presentation and demos (Apple TV only)](https://github.com/douglowder/RNAppleTVTalk)
 
 ### React Native apps shipping on the Apple TV App Store
 
