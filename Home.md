@@ -6,7 +6,7 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 
 ### Latest version
 
-`react-native-tvos@0.73.6-0` (based on the core 0.73.6 release)
+`react-native-tvos@0.74.2-0` (based on the core 0.74.2 release)
 
 [Release notes](https://github.com/react-native-tvos/react-native-tvos/releases/tag/v0.73.6-0)
 
@@ -16,6 +16,7 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 - [Building Expo apps for TV](https://docs.expo.dev/guides/building-for-tv/)
 - [Expo blog post on TV](https://expo.dev/blog/how-to-build-tv-apps)
 - [Expo live video presentation on TV](https://www.youtube.com/watch?v=PUMBWeLVuiw)
+- [Building TV apps with Expo Router and Ignite templates](https://www.youtube.com/watch?v=4S7Ftg58Yeg)
 
 ### Older documentation and presentations
 
@@ -32,10 +33,15 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 
 ### React Native apps shipping on the Apple TV App Store
 
+- [Set Dances for Apple TV](https://apps.apple.com/us/app/set-dances/id395152088?platform=appleTV)
 - [Unsplash for Apple TV](https://itunes.apple.com/us/app/unsplash-for-apple-tv/id1165050871?mt=8)
 - [Photoframe for Apple TV](https://apps.apple.com/us/app/tv-photoframe/id1455232077?ls=1)
 - [NFL (National Football League)](https://apps.apple.com/us/app/nfl/id389781154)
 - [Royal Opera House Stream](https://apps.apple.com/us/app/royal-opera-house-stream/id1668101268)
+
+### React Native apps shipping on the Android TV Google Play Store
+
+- [Royal Opera House Stream](https://play.google.com/store/apps/details?id=com.rohtvapp&hl=en_SG)
 
 ### Github links
 
