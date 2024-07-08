@@ -6,7 +6,7 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 
 ### Latest version
 
-`react-native-tvos@0.74.2-0` (based on the core 0.74.2 release)
+`react-native-tvos@0.74.3-0` (based on the core 0.74.3 release)
 
 [Release notes](https://github.com/react-native-tvos/react-native-tvos/releases/tag/v0.73.6-0)
 
