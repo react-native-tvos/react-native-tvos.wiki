@@ -1,3 +1,7 @@
+
+![React Native TV logo](https://github.com/user-attachments/assets/f1723183-7c8b-4928-a93e-9d7c516020df)
+
+
 Yes, the [React Native platform](https://facebook.github.io/react-native) runs on [Apple TV](https://www.apple.com/tv/) and [Android TV](https://developer.android.com/tv)! This site summarizes the current state of the platform.
 
 ### Main repo
@@ -6,13 +10,13 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 
 ### Latest version
 
-`react-native-tvos@0.74.3-0` (based on the core 0.74.3 release)
+`react-native-tvos@0.75.2-0` (based on the core 0.75.2 release)
 
-[Release notes](https://github.com/react-native-tvos/react-native-tvos/releases/tag/v0.73.6-0)
+[Release notes](https://github.com/react-native-tvos/react-native-tvos/releases/tag/v0.75.2-0)
 
 ### Documentation and Presentations
 
-- [React Native TV README doc](https://github.com/react-native-tvos/react-native-tvos/blob/tvos-v0.73.0/README.md)
+- [React Native TV README doc](https://github.com/react-native-tvos/react-native-tvos/blob/tvos-v0.75.0/README.md)
 - [Building Expo apps for TV](https://docs.expo.dev/guides/building-for-tv/)
 - [Expo blog post on TV](https://expo.dev/blog/how-to-build-tv-apps)
 - [Expo live video presentation on TV](https://www.youtube.com/watch?v=PUMBWeLVuiw)
