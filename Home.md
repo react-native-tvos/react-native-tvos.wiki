@@ -17,14 +17,14 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 ### Documentation and Presentations
 
 - [React Native TV README doc](https://github.com/react-native-tvos/react-native-tvos/blob/tvos-v0.75.0/README.md)
-- [Building Expo apps for TV](https://docs.expo.dev/guides/building-for-tv/)
-- [Expo blog post on TV](https://expo.dev/blog/how-to-build-tv-apps)
-- [Expo live video presentation on TV](https://www.youtube.com/watch?v=PUMBWeLVuiw)
-- [Building TV apps with Expo Router and Ignite templates](https://www.youtube.com/watch?v=4S7Ftg58Yeg)
+- [Building Expo apps for TV](https://docs.expo.dev/guides/building-for-tv/) (Updated with every Expo SDK release)
+- [Expo blog post on TV](https://expo.dev/blog/how-to-build-tv-apps) (Feb 2024)
+- [Expo live video presentation on TV](https://www.youtube.com/watch?v=PUMBWeLVuiw) (Feb 2024)
+- [Building TV apps with Expo Router and Ignite templates](https://www.youtube.com/watch?v=4S7Ftg58Yeg) (Jun 2024)
 
 ### Older documentation and presentations
 
-- [Introductory article on React Native for TV](https://douglowdercode.medium.com/react-native-on-the-big-screen-part-1-introduction-c2734db18289)
+- [Introductory article on React Native for TV](https://douglowdercode.medium.com/react-native-on-the-big-screen-part-1-introduction-c2734db18289) (Oct 2020)
 - [Video of talk given at SF ReactJS meetup in February 2018](https://www.youtube.com/watch?v=zrYiQr6CBg8)
 - [Podcast on React Native for Apple TV](https://itunes.apple.com/us/podcast/75-building-apple-tv-apps-feat-douglas-lowder/id1058647602?i=1000391604510&mt=2)
 - [Video of talk given at Chain React 2017](https://www.youtube.com/watch?v=jDRXGqb9hno)
@@ -32,6 +32,7 @@ React Native support for Apple TV and Android TV is maintained in a [community r
 ### Samples and Demos
 
 - [Demo of many of the TV-specific APIs for Apple TV and Android TV](https://github.com/react-native-tvos/TVInputDemo)
+- [Demo from AmazonAppDev that builds for Android TV, Android TV (including Fire TV), and web](https://github.com/AmazonAppDev/react-native-multi-tv-app-sample)
 - [The Ignite boilerplate ported to TV](https://github.com/react-native-tvos/IgniteTV)
 - [Project originally written in 2017, containing presentation and demos (Apple TV only)](https://github.com/douglowder/RNAppleTVTalk)
 
