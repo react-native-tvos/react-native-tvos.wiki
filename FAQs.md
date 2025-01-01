@@ -1,6 +1,6 @@
 # FAQs
 
-- [What is the meaning of acronyms like RNTV, RN core, etc.?][#acronyms]
+- [What is the meaning of acronyms like RNTV, RN core, etc.?](#acronyms)
 - [Why is RNTV a fork and not a module?](#fork)
 - [How many developers are using this?](#developers)
 - [What is the RNTV release process?](#release-process)
