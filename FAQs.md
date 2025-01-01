@@ -1,63 +1,56 @@
 # FAQs
 
-- [Why is tvOS a fork and not a module?](#fork)
+- [What is the meaning of acronyms like RNTV, RN core, etc.?][#acronyms]
+- [Why is RNTV a fork and not a module?](#fork)
 - [How many developers are using this?](#developers)
-- [What is the fork and release process?](#release-process)
+- [What is the RNTV release process?](#release-process)
 - [How do you programmatically select and focus a touchable?](#touchable-focus)
 - [What are the different dimensions and scales of different TV devices?](#dimensions)
 - [Will this repo support other TV devices (Roku, FireTV, etc.)?](#other-devices)
 - [How do I convert an existing React Native project to work with the TV repo?](#conversion)
 
-### <a name="fork">Why is tvOS a fork and not a module?</a>
+### <a name="acronyms">What is the meaning of acronyms like RNTV, RN core, etc.?</a>
 
-The key difference between tvOS support in React Native, versus other out of tree platforms like Windows and web, is that tvOS shares almost all its native code with iOS. The tvOS-specific native code can be generally divided into these types:
+- *RNTV*: Equivalent to "React Native for TV", and refers to the [`react-native-tvos` package](https://github.com/react-native-tvos/react-native-tvos) maintained here.
+- *RN core*: Refers to the [original `react-native` package](https://github.com/facebook/react-native) from which this repo is forked.
+### <a name="fork">Why is RNTV a fork and not a module?</a>
 
-Preprocessor directives in common Objective-C files to stub out code that won't compile on tvOS
-Xcode project changes (or podspec additions) to exclude iOS-only features (like sliders and switches) from tvOS targets
-tvOS-only files to implement basic functionality (RCTTVView, RCTTVEventHandler, etc.)
-tvOS-only files to implement special features needed for some apps (RCTTVFocusGuideView, etc.)
-Ideally, the core repo would have all the first three types of changes, and react-native-tvos could be a module that adds the special TV add-on features. However, the core team does not want to support tvOS there any more, and can't guarantee that the core repo will not be broken on tvOS at any given time.
+The key differences between TV support in React Native, versus other out of tree platforms like Windows and web, are:
 
-(When I originally merged the tvOS changes, I added tvOS testing to the CI scripts run in open source; however, at the time, FB had a process that routinely merged changes only after running their own internal CI that didn't include tvOS.)
+- TV shares almost all its native code with mobile. iOS and tvOS have over 90% of their code in common, and similarly for Android mobile and Android TV.
+- Unlike other RN repos supporting a single out of tree platform (e.g. MacOS, VisionOS, Windows), the TV repo supports several (iOS, tvOS, Android mobile, and Android TV)
+- Because Android TV requires native Java and Kotlin file changes, RNTV must publish its own Android Maven artifacts under a different namespace than the one used by RN core
 
-I could provide a tvOS module that would apply a giant patch to all the iOS files in core, but that would be a VERY large patch, probably very brittle to small changes in core, etc., etc.
-
-So the best option I can see at the moment is running a fork, where I release versions based on specific core releases. The release notes for each tvOS version show exactly the commits applied on top of the base core release.
-
-[See also the discussion here.](https://github.com/react-native-tvos/react-native-tvos/issues/11)
+For these reasons, it is still simpler at this time for developers to use this repo in place of RN core, instead of adding it as an additional dependency on top of RN core.
 
 ### <a name="developers">How many developers are using this?</a>
 
+It is difficult to know exactly how heavily RNTV is used. However, based on [download statistics](https://rn-versions.github.io/), usage appears to be roughly comparable to usage of other platforms like MacOS and Windows.
+
 Issue [#15](https://github.com/react-native-tvos/react-native-tvos/issues/15) is a discussion where people may write about their React Native TV projects.
 
-### <a name="release-process">What is the fork and release process?</a>
+### <a name="release-process">What is the RNTV release process?</a>
 
 When upstream RN does a major release, I do the following:
 
-- Fetch the upstream repo with all its tags
-- Take the latest upstream release tag (e.g. v0.61.2), and create a base branch with those exact commits (e.g. branch-v0.61.2).  Then I make a new branch (e.g. tvos-v0.61.2) to start applying the tvOS-specific changes.
+- Fetch the upstream stable branch with all its tags (e.g. 0.77-stable) and create a base branch in the RNTV repo (e.g. branch-v0.77.0).
+- Create a new maintenance branch for the TV releases for that major version (e.g. tvos-v0.77.0).
 - Start cherry-picking all the tvOS changes from the previous release, in the same order.  Depending on what the core team has done, this can involve a lot of conflict resolution and adjustments and testing.
-- Run the automated tests (`scripts/test-tvos.sh`).
-- Cut a release tag and publish.
+- If the merge has too many conflicts, it is sometimes necessary to combine all TV-specific changes into a set of patch files, and carefully apply those patches manually.
+- Use the [RNTV EAS CI project](https://github.com/react-native-tvos/react-native-eas-ci) to check that unit tests pass, cut a release branch, and build RNTester artifacts for testing.
+- Once testing looks good, the CI project is again used to actually create and publish the RNTV-specific Android Maven artifacts, and create NPM tar archives for manual publication to NPM.
 
 The above process guarantees that each major release of this repo starts with the exact commits in the corresponding release of react-native core.
 
 For minor releases:
 
-- Fetch the upstream repo with tags.
-- Look at all the upstream commits between the latest react-native-tvos release and the current core release.
-- Cherry-pick all those changes, in order, to the existing release branch (e.g. tvos-v0.61.2), which may have additional commits to fix bugs, etc.
-- Run the automated tests.
-- Cut a release tag and publish.
+- Merge any upstream changes in their stable branch to the corresponding TV maintenance branch
+- Use the [RNTV EAS CI project](https://github.com/react-native-tvos/react-native-eas-ci) to check that unit tests pass, cut a release branch, and build RNTester artifacts for testing.
+- Once testing looks good, the CI project is again used to actually create and publish the RNTV-specific Android Maven artifacts, and create NPM tar archives for manual publication to NPM.
 
 So minor releases are based on a previous minor release.
 
 You can see this whole process by having a look at the release notes.
-
-See also
-
-- [Fork and release process (Issue #32)](https://github.com/react-native-tvos/react-native-tvos/issues/32)
-- [Upgrade to 0.64.2 (Issue #188)](https://github.com/react-native-tvos/react-native-tvos/issues/188)
 
 ### <a name="touchable-focus">How do you programmatically select and focus a touchable?</a>
 
@@ -79,13 +72,7 @@ See [Issue #122](https://github.com/react-native-tvos/react-native-tvos/issues/1
 
 ### <a name="conversion">How do I convert an existing React Native project to work with the TV repo?</a>
 
-This is certainly possible.  Besides changes in `package.json` to pick up the TV version of React Native, the Podfile and Xcode projects for a react-native-tvos project are very different from those in RN core -- the Xcode project has additional targets for tvOS, and the Podfile has a separate section for the tvOS targets.
+If the existing project is an Expo project, you should follow the [Expo TV documentation](https://docs.expo.dev/guides/building-for-tv/).
 
-There are a couple of approaches you can take:
+Instructions for other non-Expo projects will be added here shortly.
 
-1. Take a look at the template files in this repo (e.g. package.json and Podfile) and copy over the relevant sections to your existing project. You would also have to manually add tvOS targets to your existing Xcode project.
-1. Create a new tvOS supported project (see instructions for that in the README file in this repo). Then copy your code from the old project to the new one.
-
-If you already have a very complex Xcode project, (1) might be best, but if this is a project you recently created using the react native CLI, and most of your code is Javascript, I'd recommend (2).
-
-See [Issue #181](https://github.com/react-native-tvos/react-native-tvos/issues/181)
